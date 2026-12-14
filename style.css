@@ -1,0 +1,174 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0b0e14;
+  color: #c9d1d9;
+  font-family: 'Courier New', Courier, monospace;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Panel Setup di Browser */
+#controls {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  background: rgba(16, 20, 28, 0.96);
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #30363d;
+  width: 92%;
+  max-width: 440px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: #8b949e;
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+
+textarea {
+  width: 100%;
+  height: 150px;
+  background: #0d1117;
+  color: #ffa657;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  resize: none;
+}
+
+button,
+input[type="file"] {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 11px;
+  font-family: inherit;
+  font-size: 13px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+#sync-btn {
+  background: #ffa657;
+  color: #0b0e14;
+  font-weight: bold;
+}
+
+#play-btn {
+  background: #238636;
+  color: #ffffff;
+  font-weight: bold;
+  display: none;
+}
+
+/* Panel Bantuan Sync */
+#sync-panel {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: #161b22;
+  border: 1px solid #ffa657;
+  padding: 14px 20px;
+  border-radius: 10px;
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+}
+
+/* Viewport Miring 3D */
+.viewport {
+  position: fixed;
+  inset: 0;
+  transform: perspective(800px) rotateX(14deg) rotateY(-9deg) rotateZ(-11deg) scale(1.02);
+  transform-origin: center center;
+}
+
+.editor-track {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 92%;
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 1.85;
+  transform: translate(-50%, 42vh);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.line {
+  opacity: 0.22;
+  filter: blur(1.5px);
+  transition: all 0.35s ease;
+  padding: 5px 12px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  white-space: nowrap;
+}
+
+.line.active {
+  opacity: 1;
+  filter: blur(0);
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 3px solid #ffa657;
+  box-shadow: 0 0 25px rgba(255, 166, 87, 0.15);
+  transform: translateX(6px) scale(1.02);
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 48%, #0b0e14 97%);
+  z-index: 10;
+}
+
+.kw {
+  color: #ff7b72;
+  font-weight: bold;
+}
+
+.fn {
+  color: #79c0ff;
+}
+
+.str {
+  color: #ffa657;
+  text-shadow: 0 0 10px rgba(255, 166, 87, 0.6);
+}
+
+.cmt {
+  color: #8b949e;
+  font-style: italic;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background-color: #ffa657;
+  vertical-align: middle;
+  margin-left: 3px;
+  animation: blink 0.6s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
