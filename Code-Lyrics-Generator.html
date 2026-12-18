@@ -18,7 +18,15 @@
     <textarea id="raw-lyrics" placeholder="Tempel lirik lagu apa saja di sini..."></textarea>
 
     <button id="sync-btn" onclick="initSong(true)">⏱ Sync Lyrics (Tekan Spasi per Baris)</button>
-    <button id="play-btn" onclick="initSong(false)">▶ Play </button>
+    <button id="play-btn" onclick="initSong(false)">▶ Play</button>
+
+    <div class="io-row">
+      <button id="export-btn" onclick="exportLyrics()">💾 Export JSON</button>
+      <button id="import-btn" onclick="document.getElementById('import-json').click()">📂 Import JSON</button>
+      <input type="file" id="import-json" accept=".json,application/json" style="display:none;" onchange="importLyrics(event)">
+    </div>
+
+    <div id="status-msg"></div>
   </div>
 
   <div id="sync-panel">
@@ -28,6 +36,19 @@
     <button onclick="finishSync()" style="background:#238636; color:#fff; font-weight:bold; margin:0;">
       ✅ Selesai.
     </button>
+  </div>
+
+  <div id="playback-bar">
+    <div class="seek-row">
+      <span id="current-time">00:00</span>
+      <input type="range" id="seek-bar" min="0" max="100" value="0" step="0.1">
+      <span id="total-time">00:00</span>
+    </div>
+    <div class="btn-row">
+      <button id="toggle-play-btn" onclick="togglePlayPause()">⏸ Pause</button>
+      <button id="replay-btn" onclick="replaySong()">↻ Replay</button>
+      <button id="menu-btn" onclick="backToMenu()">← Menu</button>
+    </div>
   </div>
 
   <div class="vignette"></div>

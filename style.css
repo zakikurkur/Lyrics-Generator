@@ -24,6 +24,8 @@ body {
   border: 1px solid #30363d;
   width: 92%;
   max-width: 440px;
+  max-height: 92vh;
+  overflow-y: auto;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
 }
 
@@ -74,6 +76,37 @@ input[type="file"] {
   display: none;
 }
 
+.io-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.io-row button {
+  flex: 1;
+  margin: 0;
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  font-size: 12px;
+}
+
+.io-row button:hover {
+  background: #30363d;
+}
+
+#export-btn {
+  display: none;
+}
+
+#status-msg {
+  margin-top: 10px;
+  font-size: 11px;
+  text-align: center;
+  min-height: 14px;
+  line-height: 1.4;
+}
+
 /* Panel Bantuan Sync */
 #sync-panel {
   display: none;
@@ -89,6 +122,68 @@ input[type="file"] {
   text-align: center;
   width: 90%;
   max-width: 500px;
+}
+
+/* Mini Kontrol Playback */
+#playback-bar {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: rgba(22, 27, 34, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid #30363d;
+  padding: 12px 16px;
+  border-radius: 12px;
+  width: 92%;
+  max-width: 480px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+.seek-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #8b949e;
+}
+
+#seek-bar {
+  flex: 1;
+  accent-color: #ffa657;
+  cursor: pointer;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+#playback-bar button {
+  flex: 1;
+  width: auto;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 12px;
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+}
+
+#playback-bar button:hover {
+  background: #30363d;
+}
+
+#toggle-play-btn {
+  background: #238636 !important;
+  border-color: #238636 !important;
+  color: #ffffff !important;
+  font-weight: bold;
 }
 
 /* Viewport Miring 3D */
@@ -112,22 +207,34 @@ input[type="file"] {
 }
 
 .line {
-  opacity: 0.22;
+  opacity: 0;
+  visibility: hidden;
   filter: blur(1.5px);
-  transition: all 0.35s ease;
+  min-height: 1.85em;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, visibility 0s linear 0.35s;
   padding: 5px 12px;
   border-radius: 8px;
   margin-bottom: 5px;
   white-space: nowrap;
 }
 
+.line.shown {
+  opacity: 0.22;
+  visibility: visible;
+  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, visibility 0s linear 0s;
+}
+
 .line.active {
   opacity: 1;
+  visibility: visible;
   filter: blur(0);
   background: rgba(255, 255, 255, 0.06);
   border-left: 3px solid #ffa657;
   box-shadow: 0 0 25px rgba(255, 166, 87, 0.15);
   transform: translateX(6px) scale(1.02);
+  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, visibility 0s linear 0s;
 }
 
 .vignette {
