@@ -142,25 +142,20 @@ input[type="file"] {
   width: 92%;
   max-width: 480px;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.25s ease, transform 0.3s ease, visibility 0s linear 0s;
 }
 
-.seek-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: #8b949e;
-}
-
-#seek-bar {
-  flex: 1;
-  accent-color: #ffa657;
-  cursor: pointer;
+#playback-bar.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 130%);
+  transition: opacity 0.25s ease, transform 0.3s ease, visibility 0s linear 0.3s;
 }
 
 .btn-row {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   justify-content: center;
 }
 
@@ -168,22 +163,61 @@ input[type="file"] {
   flex: 1;
   width: auto;
   margin: 0;
-  padding: 8px 12px;
-  font-size: 12px;
+  padding: 8px 6px;
+  font-size: 11px;
+  white-space: nowrap;
   background: #21262d;
   color: #c9d1d9;
   border: 1px solid #30363d;
 }
 
-#playback-bar button:hover {
-  background: #30363d;
+/* Tombol kecil untuk memunculkan kembali mini player */
+#show-player-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  z-index: 100;
+  width: auto;
+  margin: 0;
+  padding: 7px 11px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: rgba(22, 27, 34, 0.72);
+  color: #ffa657;
+  border: 1px solid #30363d;
+  opacity: 0.28;
+  transition: opacity 0.2s ease, background 0.2s ease;
 }
 
-#toggle-play-btn {
-  background: #238636 !important;
-  border-color: #238636 !important;
-  color: #ffffff !important;
-  font-weight: bold;
+#show-player-btn:hover {
+  opacity: 1;
+  background: rgba(33, 38, 45, 0.95);
+}
+
+/* Notifikasi singkat saat mini player disembunyikan */
+#player-toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: rgba(22, 27, 34, 0.92);
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#player-toast.show {
+  opacity: 1;
 }
 
 /* Viewport Miring 3D */

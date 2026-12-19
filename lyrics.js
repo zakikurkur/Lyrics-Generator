@@ -15,6 +15,11 @@ const togglePlayBtn = document.getElementById("toggle-play-btn");
 const seekBar = document.getElementById("seek-bar");
 const currentTimeEl = document.getElementById("current-time");
 const totalTimeEl = document.getElementById("total-time");
+const showPlayerBtn = document.getElementById("show-player-btn");
+const playerToast = document.getElementById("player-toast");
+
+let isPlayerHidden = false;
+let toastTimer = null;
 
 let parsedLyrics = [];
 let triggered = new Set();
@@ -293,6 +298,7 @@ function initSong(syncMode) {
   controlsPanel.style.display = "none";
   syncPanel.style.display = syncMode ? "block" : "none";
   playbackBar.style.display = syncMode ? "none" : "flex";
+  setMiniPlayerHidden(false, false);
 
   if (syncMode) {
     syncInfo.innerHTML = `Lirik disembunyikan — Tekan <b>SPASI</b> untuk memunculkan baris 1/${parsedLyrics.length}`;
@@ -348,8 +354,58 @@ function backToMenu() {
   isSyncActive = false;
   player.pause();
   playbackBar.style.display = "none";
+  setMiniPlayerHidden(false, false);
   syncPanel.style.display = "none";
   controlsPanel.style.display = "block";
+}
+
+function backToMenu() {
+  clearInterval(typeTimer);
+  isSyncActive = false;
+  player.pause();
+  playbackBar.style.display = "none";
+  setMiniPlayerHidden(false, false); // <-- baris dari langkah C (di dalam backToMenu)
+  syncPanel.style.display = "none";
+  controlsPanel.style.display = "block";
+} // <-- tutup fungsi backToMenu()
+
+// === Taruh 3 fungsi barunya DI SINI (di luar/di bawah) ===
+
+function showPlayerToast(text) {
+  playerToast.textContent = text;
+  playerToast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    playerToast.classList.remove("show");
+  }, 2500);
+}
+
+function setMiniPlayerHidden(hide, showHint = true) {
+  isPlayerHidden = hide;
+  const inPlayMode = !isSyncActive && playbackBar.style.display === "flex";
+
+  if (hide && inPlayMode) {
+    if (document.activeElement && playbackBar.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+    playbackBar.classList.add("is-hidden");
+    showPlayerBtn.style.display = "flex";
+    if (showHint) {
+      showPlayerToast("Mini player disembunyikan • Tekan H atau klik ▲");
+    }
+  } else {
+    playbackBar.classList.remove("is-hidden");
+    showPlayerBtn.style.display = "none";
+    playerToast.classList.remove("show");
+    clearTimeout(toastTimer);
+  }
+}
+
+function toggleMiniPlayer(forceHide) {
+  const inPlayMode = !isSyncActive && playbackBar.style.display === "flex";
+  if (!inPlayMode) return;
+  const nextHide = typeof forceHide === "boolean" ? forceHide : !isPlayerHidden;
+  setMiniPlayerHidden(nextHide, true);
 }
 
 // === Export & Import JSON ===
@@ -435,6 +491,18 @@ function importLyrics(event) {
 
 // === Event Listeners ===
 window.addEventListener("keydown", (e) => {
+  const inPlayMode = !isSyncActive && playbackBar.style.display === "flex";
+  const tag = e.target.tagName;
+
+  // Shortcut H untuk sembunyikan/tampilkan mini player
+  if (e.code === "KeyH" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (inPlayMode && tag !== "TEXTAREA" && tag !== "INPUT" && tag !== "SELECT") {
+      e.preventDefault();
+      toggleMiniPlayer(!isPlayerHidden);
+    }
+    return;
+  }
+
   if (e.code !== "Space") return;
 
   if (isSyncActive && syncIndex < parsedLyrics.length) {
@@ -453,8 +521,6 @@ window.addEventListener("keydown", (e) => {
     return;
   }
 
-  const inPlayMode = !isSyncActive && playbackBar.style.display === "flex";
-  const tag = e.target.tagName;
   if (inPlayMode && tag !== "TEXTAREA" && tag !== "INPUT" && tag !== "BUTTON") {
     e.preventDefault();
     togglePlayPause();
